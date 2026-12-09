@@ -19,8 +19,8 @@
 
   <!-- AdSense Auto ads loader. The meta tag above proves ownership; this script is what
        actually lets Google place ads on the page, so both are needed. Same publisher ID.
-       Google's instruction is to put it in <head> on EVERY page of the site — this site
-       has exactly one page, so this is every page. Add it to any new page too.
+       Google's instruction is to put it in <head> on EVERY page of the site — that is
+       this page and privacy.html. Add it to any new page too.
        async + crossorigin are Google's, not optional decoration: drop them and the tag
        stops matching what AdSense expects to find. -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5597688543726963"
@@ -103,13 +103,10 @@
     </a>
   </div>
   <p class="game-links">
-    Words on Demand:
-    <a href="https://wordsondemand.badgames4eva.com/privacy">privacy policy</a>
-    <!-- Solitaire on Demand has NO privacy page yet — its repo has no privacy.html and
-         no policy text anywhere. Deliberately not linked rather than pointing at a 404.
-         It needs one before that game is submitted to either store (both require a
-         reachable privacy-policy URL), and it also stores data locally (game state,
-         stats) so it has something to disclose. Add the link here once it exists. -->
+    <!-- One shared, generic policy for every game (privacy.html, served at /privacy).
+         A new game needs no change here or there unless it does something the policy
+         doesn't already describe (see the comment at the top of privacy.html). -->
+    <a href="/privacy">Privacy policy</a> (covers all games)
   </p>
 
   <h2>About</h2>
@@ -127,6 +124,7 @@
 
   <footer>
     <p>© 2026 badgames4eva ·
+      <a href="/privacy">Privacy</a> ·
       <a href="mailto:badgameseva@gmail.com">badgameseva@gmail.com</a></p>
   </footer>
 </body>

@@ -1,6 +1,6 @@
 # badgames4eva.com — publisher landing page
 
-The apex-domain site: one page listing the games, plus the two ad-authorization files
+The apex-domain site: a page listing the games, the shared privacy policy, and the two ad-authorization files
 that have to live at a domain root. Deployed by **Cloudflare** from this repo's `main`
 branch via Cloudflare's Git integration — **pushing to `main` is the deploy.**
 
@@ -27,8 +27,8 @@ both:
 1. `<meta name="google-adsense-account" content="ca-pub-5597688543726963">` — proves
    ownership of the domain to AdSense's crawler.
 2. The `adsbygoogle.js` loader `<script>` — what actually lets Google place Auto ads.
-   Google's instruction is to put it in `<head>` on **every page**; this site has one page,
-   so that's this one. Add it to any page you add.
+   Google's instruction is to put it in `<head>` on **every page**: `index.html` and
+   `privacy.html`. Add it to any page you add.
 
 Keep `async` and `crossorigin="anonymous"` exactly as Google gives them. Neither the
 publisher ID nor the script tag is a secret — it's public markup by design.
@@ -38,6 +38,7 @@ publisher ID nor the script tag is a secret — it's public markup by design.
 | File | What it is |
 |---|---|
 | `index.html` | The whole site. One self-contained file: no stylesheet, no build step, no script of our own — same house style as the game repos. It does load Google's AdSense script (see below). |
+| `privacy.html` | The **one privacy policy for every game**, served at `https://badgames4eva.com/privacy` (Cloudflare serves `privacy.html` at `/privacy`). Generic: names no game, so new games need no edit unless they go beyond what it describes. |
 | `app-ads.txt` | Authorized sellers for the **apps**. Per-publisher, so one file covers every game, forever. |
 | `ads.txt` | Authorized sellers for **web** pages on this host. |
 | `.gitignore` | Copied from `words_on_demand` so the two repos behave the same. |
@@ -84,20 +85,24 @@ curl -sI https://www.badgames4eva.com/app-ads.txt?x=1 | grep -iE '^(HTTP|locatio
 
 ## Games listed here
 
-| Game | Subdomain | Privacy page |
-|---|---|---|
-| Words on Demand | `wordsondemand.badgames4eva.com` | ✔ `/privacy` |
-| Solitaire on Demand | `solitaireondemand.badgames4eva.com` | ✘ **none yet** — not linked rather than link a 404 |
+| Game | Subdomain |
+|---|---|
+| Words on Demand | `wordsondemand.badgames4eva.com` |
+| Solitaire on Demand | `solitaireondemand.badgames4eva.com` |
 
-Solitaire needs a privacy page before it goes to either store (both require a reachable
-policy URL) — it stores game state and stats locally, so it has something to disclose.
-Add the link to `.game-links` once it exists.
+Both are covered by the shared policy at `https://badgames4eva.com/privacy`.
+
+The policy is generic: it names no game. It stays accurate for a new game **only if** the
+game stays inside what it describes: data stored on the device only, no accounts, no
+analytics or crash reporting, and ads (if any) that are non-personalized and come from the
+named providers (AdMob, Chartboost). If a game goes beyond that, for example with a new ad
+SDK, update `privacy.html` and its "Last updated" date *before* that build ships.
 
 ## Adding a game
 
 1. Copy one `<a class="game">` block in `index.html`; edit the name, blurb, meta line, and
    `href`.
-2. Add its privacy link to the `.game-links` paragraph below the grid.
+2. Check that it fits the generic privacy policy (see above). Usually nothing to edit.
 3. Push.
 
 The tile grid is `repeat(auto-fit, minmax(17rem, 1fr))`, so it reflows on its own as games
@@ -111,8 +116,8 @@ page. **`app-ads.txt` needs no change per game** — it authorizes the publisher
 Enter **`https://badgames4eva.com`** as the developer / publisher website in both store
 consoles. `app-ads.txt` is looked for at the root of whatever is entered there, so naming a
 game subdomain means it's never found and programmatic demand suffers. The
-*privacy-policy* field is a different field and stays
-`https://wordsondemand.badgames4eva.com/privacy`.
+*privacy-policy* field is a different field: use `https://badgames4eva.com/privacy` for
+every game.
 
 ## Verify after a change
 
@@ -122,6 +127,7 @@ curl -s https://badgames4eva.com/ | grep -c google-adsense      # 1 (ownership m
 curl -s https://badgames4eva.com/ | grep -c adsbygoogle.js      # 1 (Auto ads loader)
 curl -s https://badgames4eva.com/app-ads.txt | grep -v '^#'     # the DIRECT line
 curl -sI https://www.badgames4eva.com/ | head -1                # 200 too
+curl -sI https://badgames4eva.com/privacy | head -1             # 200 (shared policy)
 ```
 
 Locally, without touching the network:

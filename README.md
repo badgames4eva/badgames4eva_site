@@ -94,10 +94,8 @@ Both are covered by the shared policy at `https://badgames4eva.com/privacy`.
 
 The policy is generic: it names no game. It stays accurate for a new game **only if** the
 game stays inside what it describes: data stored on the device only, no accounts, no
-analytics or crash reporting, and ads (if any) that are non-personalized and come from a
-third-party ad network. No network is named because none works on Fire TV yet. When one ships,
-consider naming it in the policy. If a game goes beyond that, for example with personalized
-ads or analytics, update `privacy.html` and its "Last updated" date *before* that build ships.
+analytics or crash reporting, and **no ads**. If a game goes beyond that, for example by
+turning ads on, update `privacy.html` and its "Last updated" date *before* that build ships.
 
 ## Adding a game
 
